@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Two Weeks in the Heart of Europe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#21271f;--ink-soft:#54604c;
+    --paper:#f4efe2;--paper-2:#ece4d2;--paper-3:#e3d9c3;--line:#cbbfa3;
+    --de:#bf842a;--at:#2e7d55;--cz:#3c6e8f;
+    --de-soft:#f1e3c6;--at-soft:#dcebe1;--cz-soft:#dce8ef;
+    --shadow:0 1px 2px rgba(33,39,31,.06),0 12px 28px -12px rgba(33,39,31,.22);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--paper);
+    line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+    background-image:radial-gradient(circle at 1px 1px,rgba(118,103,67,.10) 1px,transparent 0);
+    background-size:22px 22px}
+  .wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 20px}
+
+  header.hero{padding:64px 0 28px;text-align:center}
+  .eyebrow{font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--at);margin-bottom:22px}
+  .hero h1{font-family:'Fraunces',serif;font-weight:500;line-height:1.02;
+    font-size:clamp(2.6rem,8vw,4.6rem);letter-spacing:-.01em}
+  .hero h1 em{font-style:italic;color:var(--de)}
+  .hero .sub{max-width:30ch;margin:18px auto 0;color:var(--ink-soft);font-size:1.05rem}
+  .glance{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:30px}
+  .stamp{font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.04em;
+    border:1px solid var(--line);border-radius:999px;padding:7px 14px;
+    background:rgba(255,255,255,.35);color:var(--ink-soft)}
+  .stamp b{color:var(--ink);font-weight:700}
+  .note{margin:34px auto 0;max-width:560px;background:#fffdf7;border:1px solid var(--line);
+    border-radius:16px;padding:26px 28px;box-shadow:var(--shadow);text-align:left;position:relative}
+  .note::before{content:"";position:absolute;left:0;top:22px;bottom:22px;width:3px;border-radius:3px;background:var(--de)}
+  .note p{font-family:'Fraunces',serif;font-size:1.12rem;line-height:1.55;color:#3a4234}
+  .note .sign{display:block;margin-top:14px;font-family:'Space Mono',monospace;font-size:.78rem;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+
+  .controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;
+    margin:46px 0 10px;position:sticky;top:0;z-index:20;padding:12px 0;
+    background:linear-gradient(var(--paper) 70%,rgba(244,239,226,0))}
+  .controls .lbl{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--ink-soft);margin-right:4px}
+  .pill{font-family:'Space Mono',monospace;font-size:.74rem;letter-spacing:.03em;cursor:pointer;
+    border:1px solid var(--line);background:rgba(255,255,255,.4);color:var(--ink-soft);
+    padding:7px 13px;border-radius:999px;transition:all .18s ease}
+  .pill:hover{border-color:var(--ink-soft);color:var(--ink)}
+  .pill[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .pill .dotmark{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:middle}
+  .pill.de .dotmark{background:var(--de)}.pill.at .dotmark{background:var(--at)}.pill.cz .dotmark{background:var(--cz)}
+
+  .timeline{position:relative;padding:18px 0 10px}
+  .timeline::before{content:"";position:absolute;left:23px;top:0;bottom:60px;width:2px;
+    background:linear-gradient(var(--de),var(--at) 40%,var(--cz) 80%,var(--de));opacity:.45}
+  @media(min-width:640px){.timeline::before{left:31px}}
+  .stop{position:relative;padding-left:54px;margin-bottom:22px}
+  @media(min-width:640px){.stop{padding-left:70px}}
+  .stop.hide{display:none}
+  .node{position:absolute;left:0;top:22px;width:48px;text-align:center}
+  @media(min-width:640px){.node{width:64px}}
+  .node .dot{width:16px;height:16px;border-radius:50%;background:var(--paper);
+    border:3px solid var(--at);margin:0 auto;position:relative;z-index:2;box-shadow:0 0 0 5px var(--paper)}
+  .stop[data-country="germany"] .dot{border-color:var(--de)}
+  .stop[data-country="austria"] .dot{border-color:var(--at)}
+  .stop[data-country="czechia"] .dot{border-color:var(--cz)}
+
+  .card{background:#fffdf7;border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease}
+  .card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(33,39,31,.07),0 18px 36px -14px rgba(33,39,31,.28)}
+  .ctrigger{display:block;width:100%;text-align:left;background:none;border:0;cursor:pointer;font:inherit;color:inherit}
+  .banner{position:relative;width:100%;height:158px;overflow:hidden;display:block;border-bottom:1px solid var(--paper-3)}
+  @media(min-width:640px){.banner{height:178px}}
+  .banner svg{width:100%;height:100%;display:block}
+  .banner img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:1}
+  .badges,.daybadge{z-index:2}
+  .badges{position:absolute;left:14px;top:13px;display:flex;gap:7px;align-items:center}
+  .ctag{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;
+    padding:4px 9px;border-radius:7px;backdrop-filter:blur(2px)}
+  .ctag.de{background:rgba(247,238,214,.86);color:#7e520f}
+  .ctag.at{background:rgba(221,238,226,.86);color:#1c5237}
+  .ctag.cz{background:rgba(220,233,242,.86);color:#264c63}
+  .hiketag{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;
+    background:rgba(255,255,255,.86);color:#1c5237;padding:4px 9px;border-radius:7px}
+  .daybadge{position:absolute;right:13px;top:11px;font-family:'Space Mono',monospace;font-weight:700;
+    font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:#fff;
+    background:rgba(33,39,31,.62);backdrop-filter:blur(2px);padding:5px 11px;border-radius:999px}
+  .head{padding:15px 18px;display:flex;align-items:center;gap:12px}
+  .htext{flex:1;min-width:0}
+  .head h3{font-family:'Fraunces',serif;font-weight:500;font-size:1.3rem;line-height:1.12;letter-spacing:-.01em}
+  .head .place{font-size:.82rem;color:var(--ink-soft);margin-top:2px}
+  .chev{flex:0 0 auto;color:var(--ink-soft)}
+  .chev svg{transition:transform .25s ease}
+  .card.open .chev svg{transform:rotate(180deg)}
+  .reveal{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+  .card.open .reveal{grid-template-rows:1fr}
+  .reveal-inner{overflow:hidden}
+  .body{padding:0 18px 20px;border-top:1px solid var(--paper-3)}
+  .body p{margin-top:15px;color:#3c4536}
+  .maps{display:inline-flex;align-items:center;gap:7px;margin-top:16px;font-family:'Space Mono',monospace;
+    font-size:.72rem;letter-spacing:.04em;text-decoration:none;color:var(--at);border:1px solid var(--at);
+    padding:8px 13px;border-radius:9px;transition:all .18s ease}
+  .stop[data-country="germany"] .maps{color:var(--de);border-color:var(--de)}
+  .stop[data-country="czechia"] .maps{color:var(--cz);border-color:var(--cz)}
+  .maps:hover{background:var(--at);color:#fff}
+  .stop[data-country="germany"] .maps:hover{background:var(--de);color:#fff}
+  .stop[data-country="czechia"] .maps:hover{background:var(--cz);color:#fff}
+
+
+  .gallery{margin-top:18px}
+  .glabel{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+  .gstrip{display:flex;gap:10px;overflow-x:auto;padding:10px 1px 4px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  .gstrip::-webkit-scrollbar{height:6px}
+  .gstrip::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+  .gcard{flex:0 0 auto;width:142px;text-decoration:none;color:inherit;scroll-snap-align:start;border-radius:12px;overflow:hidden;border:1px solid var(--paper-3);background:var(--paper);transition:transform .15s ease}
+  .gcard:hover{transform:translateY(-2px)}
+  .gcard img{width:100%;height:94px;object-fit:cover;display:block;background:var(--paper-2)}
+  .gname{display:block;padding:7px 9px;font-size:.74rem;font-weight:500;line-height:1.2}
+
+  .section-h{font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--ink-soft);text-align:center;margin:60px 0 8px}
+  .section-t{font-family:'Fraunces',serif;font-size:1.9rem;font-weight:500;text-align:center;margin-bottom:8px}
+  .section-d{text-align:center;color:var(--ink-soft);max-width:42ch;margin:0 auto 26px}
+  .checklist{background:#fffdf7;border:1px solid var(--line);border-radius:18px;padding:10px 8px;
+    box-shadow:var(--shadow);max-width:560px;margin:0 auto}
+  .check{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;cursor:pointer;
+    font:inherit;color:inherit;padding:14px 16px;border-radius:12px;transition:background .15s}
+  .check:hover{background:var(--paper)}
+  .check + .check{border-top:1px solid var(--paper-3)}
+  .box{flex:0 0 24px;height:24px;border:2px solid var(--line);border-radius:7px;display:flex;
+    align-items:center;justify-content:center;transition:all .18s ease}
+  .box svg{opacity:0;transform:scale(.5);transition:all .18s ease}
+  .check.done .box{background:var(--at);border-color:var(--at)}
+  .check.done .box svg{opacity:1;transform:scale(1)}
+  .check.done .ctxt{text-decoration:line-through;color:var(--ink-soft)}
+  .ctxt{flex:1}.ctxt small{display:block;color:var(--ink-soft);font-size:.82rem;text-decoration:none}
+  .progress{text-align:center;font-family:'Space Mono',monospace;font-size:.74rem;letter-spacing:.08em;
+    color:var(--ink-soft);margin-top:16px}
+  footer{text-align:center;padding:54px 0 70px;color:var(--ink-soft)}
+  footer .heart{font-family:'Fraunces',serif;font-style:italic;font-size:1.3rem;color:var(--ink)}
+  footer .meta{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
+    margin-top:12px;opacity:.8}
+  .ascroll{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  .ascroll.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    *{scroll-behavior:auto!important}.ascroll{opacity:1;transform:none;transition:none}
+    .reveal,.chev svg,.card{transition:none}}
+  :focus-visible{outline:2px solid var(--cz);outline-offset:3px;border-radius:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow ascroll">For Mikayla · Summer 2026</div>
+    <h1 class="ascroll">Mikayla's Two Weeks in the<br><em>Heart of Europe</em></h1>
+    <p class="sub ascroll">Fairytale castles, alpine trails, and three countries — south to north, all in one journey.</p>
+    <div class="glance ascroll">
+      <span class="stamp"><b>14</b> days</span>
+      <span class="stamp"><b>3</b> countries</span>
+      <span class="stamp"><b>17</b> stops</span>
+      <span class="stamp"><b>2</b> hiking days</span>
+    </div>
+    <div class="note ascroll">
+      <p>Mikayla — I planned this whole route just for us. Every castle, every mountain, every little town. Tap any day to see what's waiting there. I can't wait to see it all with you.</p>
+      <span class="sign">— Love, Dad</span>
+    </div>
+  </header>
+
+  <nav class="controls" aria-label="Filter by country">
+    <span class="lbl">Filter</span>
+    <button class="pill" data-filter="all" aria-pressed="true">All</button>
+    <button class="pill de" data-filter="germany" aria-pressed="false"><span class="dotmark"></span>Germany</button>
+    <button class="pill at" data-filter="austria" aria-pressed="false"><span class="dotmark"></span>Austria</button>
+    <button class="pill cz" data-filter="czechia" aria-pressed="false"><span class="dotmark"></span>Czechia</button>
+  </nav>
+
+  <main class="timeline" id="timeline"></main>
+
+  <h2 class="section-h ascroll">Before we go</h2>
+  <div class="section-t ascroll">The book-ahead list</div>
+  <p class="section-d ascroll">A few things sell out or need a reservation. Tap to check them off as we plan.</p>
+  <div class="checklist" id="checklist"></div>
+  <div class="progress" id="progress"></div>
+
+  <footer>
+    <div class="heart ascroll">See you on the road.</div>
+    <div class="meta ascroll">Munich → Salzburg → Hallstatt → the Alps → Vienna → Prague → Berlin</div>
+  </footer>
+</div>
+
+<script>
+/* ---------- illustration toolkit ---------- */
+const SKY={germany:['#f6ead0','#fdf6e3'],austria:['#dcebe0','#f0f6ea'],czechia:['#d9e7f1','#eef4f9']};
+const P=(pts,f,e='')=>`<polygon points="${pts}" fill="${f}" ${e}/>`;
+const R=(x,y,w,h,f,rx='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${rx?`rx="${rx}"`:''}/>`;
+const C=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+const pine=(x,b,h,w,c)=>P(`${x},${b-h} ${x-w},${b} ${x+w},${b}`,c)+P(`${x},${b-h*0.62} ${x-w*0.78},${b-h*0.12} ${x+w*0.78},${b-h*0.12}`,c);
+const house=(x,g,w,h,wall,roof)=>R(x,g-h,w,h,wall)+P(`${x-1.5},${g-h} ${x+w+1.5},${g-h} ${x+w/2},${g-h-w*0.55}`,roof);
+const G1='#a6bca8',G2='#7e9d82',G3='#5d7d63',FOR='#3f5d46',SNOW='#eef2f2',SNS='#cfdadc',
+ROCK='#d3cab6',ROCKS='#b3a98f',WHT='#f4efe2',RBLUE='#3f6f93',RRED='#b5603f',RGRN='#5d8f74',
+GOLD='#d8a13e',WAT='#8dbecb',WATD='#6fa7b6',STN='#dccfb4',STND='#bdac88',INK='#3a4636';
+
+const ART={
+  rothenburg:i=>
+    P('0,150 110,124 250,142 400,120 400,200 0,200',G1)+
+    P('0,168 150,152 320,164 400,154 400,200 0,200',G2)+
+    house(150,176,24,38,'#efe6d3',RRED)+house(258,176,26,44,'#e9dcc4',RRED)+house(288,176,20,32,'#f0e7d4','#7a5a43')+
+    R(190,104,30,72,STN)+P('186,104 224,104 205,80',RRED)+R(199,120,12,16,'#6b5436')+R(204,80,1.6,-12,INK)+P('205.6,68 217,72 205.6,76',RRED)+
+    P('0,182 400,182 400,200 0,200',G3)+pine(28,182,40,12,FOR)+pine(376,182,46,13,FOR),
+  neuschwanstein:i=>
+    P('0,120 90,60 150,108 230,46 320,110 400,70 400,200 0,200',SNOW)+
+    P('150,108 230,46 280,86 230,96 z',SNS)+P('320,110 400,70 400,120 320,128 z',SNS)+
+    P('120,170 200,96 280,170 z',G2)+
+    R(176,108,40,62,WHT)+R(186,86,20,30,WHT)+P('184,86 208,86 196,68',RBLUE)+
+    R(166,128,14,42,WHT)+P('164,128 182,128 173,112',RBLUE)+R(212,124,14,46,WHT)+P('210,124 228,124 219,108',RBLUE)+
+    R(193,60,6,18,WHT)+P('192,60 200,60 196,52',RBLUE)+R(184,140,7,9,RBLUE)+R(199,140,7,9,RBLUE)+
+    P('0,182 400,182 400,200 0,200',FOR)+pine(40,184,42,13,FOR)+pine(360,184,40,12,FOR),
+  munich:i=>
+    P('0,150 400,150 400,200 0,200',G1)+
+    R(40,120,300,80,'#e7dcc6')+
+    R(150,70,28,108,STN)+R(214,70,28,108,STN)+
+    P('148,70 180,70 164,52',RGRN)+C(164,50,5,RGRN)+P('212,70 244,70 228,52',RGRN)+C(228,50,5,RGRN)+
+    R(160,96,8,16,'#7a8a6a')+R(224,96,8,16,'#7a8a6a')+
+    R(70,140,16,38,'#d8cbb0')+R(300,150,16,28,'#d8cbb0')+R(110,154,12,24,'#d8cbb0')+
+    P('0,178 400,178 400,200 0,200',G3),
+  salzburg:i=>
+    P('0,140 130,150 280,96 400,150 400,200 0,200',G2)+
+    P('280,96 360,150 200,150 z',G3)+
+    R(300,108,40,30,STN)+R(316,84,16,26,STN)+P('314,84 334,84 324,70','#7a8a6a')+R(308,116,6,8,'#5e5038')+R(326,116,6,8,'#5e5038')+
+    P('0,150 400,150 400,200 0,200','#e7dcc6')+
+    house(60,178,30,34,'#efe6d3',RRED)+house(100,178,26,40,'#e9dcc4',RRED)+
+    R(150,140,12,38,STN)+P('148,140 164,140 156,126',RGRN)+
+    house(190,178,28,30,'#f0e7d4',RRED)+house(230,178,24,34,'#efe6d3','#7a5a43')+
+    P('0,184 400,184 400,200 0,200',G3),
+  hallstatt:i=>
+    P('0,96 80,40 150,92 240,30 330,96 400,58 400,140 0,140',SNOW)+
+    P('80,40 150,92 110,96 z',SNS)+P('240,30 330,96 280,98 z',SNS)+
+    P('0,118 130,108 250,118 400,110 400,150 0,150',FOR)+
+    R(150,90,11,52,WHT)+P('148,90 163,90 155.5,72','#6f7f9a')+R(153,76,5,-14,WHT)+
+    house(120,150,18,22,'#f0e7d4',RRED)+house(168,150,20,26,'#e9dcc4',RRED)+house(196,150,16,20,'#efe6d3','#7a5a43')+house(96,150,16,18,'#f3ece0',RRED)+
+    R(0,150,400,50,WAT)+R(0,158,400,3,WATD)+R(0,170,400,3,WATD)+
+    P('150,150 161,150 156,178 153,178 z','#6f7f9a'),
+  cabin:i=>
+    P('0,110 110,66 220,110 320,72 400,108 400,200 0,200',G1)+
+    P('0,140 400,140 400,200 0,200',FOR)+
+    R(168,128,64,46,'#7c5a3c')+P('162,128 238,128 200,100',RRED)+R(184,144,14,30,'#5e4228')+R(210,140,14,14,'#f4d98a')+
+    R(228,96,7,28,'#6b5436')+C(238,92,4,'#cdd2cf')+C(245,86,5,'#cdd2cf')+C(232,84,4,'#cdd2cf')+
+    pine(40,176,58,17,FOR)+pine(78,180,46,14,'#46664d')+pine(330,178,54,16,FOR)+pine(366,182,44,13,'#46664d')+pine(120,182,38,12,'#46664d'),
+  cablelake:i=>
+    P('0,100 120,44 240,100 360,52 400,80 400,150 0,150',G2)+
+    P('120,44 200,100 60,100 z',G3)+P('360,52 400,80 400,150 320,150 z',G3)+
+    `<line x1="20" y1="120" x2="360" y2="48" stroke="#5c5340" stroke-width="1.4"/>`+
+    R(178,84,22,13,'#c2693f',2)+R(178,84,22,4,'#7a3f23')+`<line x1="189" y1="80" x2="189" y2="84" stroke="#5c5340" stroke-width="1.4"/>`+
+    R(0,150,400,50,WAT)+R(0,160,400,3,WATD)+R(0,174,400,3,WATD)+
+    pine(28,150,30,10,FOR)+pine(374,150,30,10,FOR),
+  dolomites:i=>
+    P('0,150 60,60 110,150 z',ROCK)+P('60,60 110,150 80,150 z',ROCKS)+
+    P('120,150 200,32 280,150 z',ROCK)+P('200,32 280,150 230,150 z',ROCKS)+
+    P('270,150 330,72 390,150 z',ROCK)+P('330,72 390,150 350,150 z',ROCKS)+
+    P('0,150 400,150 400,200 0,200',G2)+
+    R(150,138,20,14,'#8a6244')+P('147,138 173,138 160,128',RRED)+
+    P('0,180 400,180 400,200 0,200',FOR)+pine(40,182,30,10,FOR)+pine(360,182,30,10,FOR)+pine(330,184,24,8,'#46664d'),
+  vienna:i=>
+    P('0,150 400,150 400,200 0,200',G1)+
+    R(30,118,300,82,'#e7dcc6')+R(46,130,14,26,'#cdbf9f')+R(74,130,14,26,'#cdbf9f')+R(286,130,14,26,'#cdbf9f')+R(314,130,14,26,'#cdbf9f')+
+    R(206,52,20,126,STN)+P('204,52 228,52 216,30',RGRN)+P('206,72 226,72 224,96 208,96 z','#9a7f4c')+
+    `<circle cx="60" cy="40" r="22" fill="none" stroke="#c9b072" stroke-width="2"/>`+
+    R(58,40,4,28,'#c9b072')+R(46,40,28,4,'#c9b072')+
+    P('0,178 400,178 400,200 0,200',G3),
+  krumlov:i=>
+    P('0,80 120,40 260,86 400,44 400,150 0,150',FOR)+
+    R(96,52,30,98,STN)+R(96,52,30,12,'#9a7f4c')+R(96,84,30,8,'#caa15f')+R(96,108,30,8,'#caa15f')+
+    R(104,40,14,16,STN)+P('102,40 120,40 111,28',RRED)+R(108,30,1.4,-9,INK)+
+    house(150,150,24,30,'#efe6d3',RRED)+house(184,150,22,26,'#e9dcc4',RRED)+house(210,150,18,22,'#f0e7d4','#7a5a43')+
+    R(0,150,400,50,WAT)+`<path d="M0,168 C100,158 140,182 240,170 S360,160 400,172 L400,200 L0,200 Z" fill="${WATD}" opacity=".55"/>`,
+  prague:i=>
+    P('0,86 100,44 200,84 300,40 400,82 400,140 0,140',FOR)+
+    R(150,40,40,100,STN)+R(150,40,40,12,'#9a7f4c')+P('176,40 176,18 182,18 182,40','#7a8a6a')+
+    R(110,70,8,40,STN)+P('108,70 120,70 114,56',INK)+R(214,66,8,44,STN)+P('212,66 224,66 218,52',INK)+
+    R(0,128,400,72,STN)+
+    `<path d="M0,150 q34,-26 68,0 t68,0 t68,0 t68,0 t68,0 t68,0 V200 H0 Z" fill="${STND}"/>`+
+    R(64,128,8,22,STND)+R(132,128,8,22,STND)+R(200,128,8,22,STND)+R(268,128,8,22,STND)+R(336,128,8,22,STND)+
+    R(0,172,400,28,WATD),
+  karlstejn:i=>
+    P('0,140 400,140 400,200 0,200',FOR)+
+    pine(30,150,40,13,FOR)+pine(64,156,32,11,'#46664d')+pine(340,150,40,13,FOR)+pine(372,156,30,10,'#46664d')+
+    P('70,150 200,40 330,150 z','#6f8a6f')+
+    R(150,60,44,90,STN)+R(150,60,44,12,STND)+R(158,72,9,12,'#5e5038')+R(177,72,9,12,'#5e5038')+R(158,96,9,12,'#5e5038')+R(177,96,9,12,'#5e5038')+
+    `<path d="M150,60 h44 v-6 h-6 v-6 h-8 v6 h-10 v-6 h-8 v6 h-6 z" fill="${STN}"/>`+
+    R(196,96,22,54,STN)+R(196,96,22,9,STND)+R(132,112,20,38,STN)+R(132,112,20,8,STND),
+  dresden:i=>
+    P('0,140 400,140 400,200 0,200','#e7dcc6')+
+    R(168,72,64,68,STN)+`<path d="M168,72 Q200,18 232,72 Z" fill="${STND}"/>`+`<path d="M176,74 Q200,30 224,74 Z" fill="${STN}"/>`+
+    R(196,40,8,18,STND)+C(200,38,5,STND)+R(199,30,2,-8,INK)+
+    R(120,104,18,36,'#d8cbb0')+R(262,104,18,36,'#d8cbb0')+R(96,116,14,24,'#d8cbb0')+R(290,116,14,24,'#d8cbb0')+
+    R(0,164,400,40,WAT)+R(0,172,400,3,WATD)+`<rect x="180" y="164" width="40" height="30" fill="${STND}" opacity=".4"/>`,
+  berlin:i=>
+    P('0,150 400,150 400,200 0,200',G1)+
+    R(40,96,70,82,'#e3d8c2')+R(290,96,70,82,'#e3d8c2')+
+    R(120,72,160,106,STN)+R(126,72,148,16,STND)+
+    R(140,92,10,84,'#cdbf9f')+R(166,92,10,84,'#cdbf9f')+R(192,92,10,84,'#cdbf9f')+R(218,92,10,84,'#cdbf9f')+R(244,92,10,84,'#cdbf9f')+
+    R(178,46,44,18,STND)+
+    P('186,46 186,34 190,30 196,30 196,46',INK)+P('198,46 198,30 204,30 208,34 208,46',INK)+
+    R(193,24,16,7,INK)+C(190,30,3,INK)+C(206,30,3,INK)+
+    P('0,178 400,178 400,200 0,200',G3)
+};
+function scene(i,s){
+  const [a,b]=SKY[s.country];
+  return `<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${s.title}">
+    <defs><linearGradient id="sky${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>
+    <rect width="400" height="200" fill="url(#sky${i})"/>${ART[s.art](i)}</svg>`;
+}
+
+const PHOTO={"620230066769982835": "https://lh3.googleusercontent.com/place-photos/AJRVUZPbGCQqxwZefeT3yTuPgit7-tZ_rTofzP4OcwR0XzsvNFLCzw3GulOF4GAhZXWWzaiorZ6oJyf3lqzHFdM9IXJp6oD3WoFYGaAwpY2Pg6mR76Z3F-f3D1iniRN50mclNcAn5YKiorO-AdRYQ5WQOJTaMg=s4800-w800-h600", "7150976228831701411": "https://lh3.googleusercontent.com/place-photos/AJRVUZM7zwQALNXWm7vWHNDfw1COzQNKWH3KK0qIouQXrV392dzgpgXD5h-h6C1zMt87SgIqHWaWYCzkmJfkjLVq1nktLrr8KkRHciV5srOt08q27XyNtmRf_ApjsUo34o1ATUtYHDTePu1L_mGpvw=s4800-w800-h600", "1619411595379188742": "https://lh3.googleusercontent.com/place-photos/AJRVUZNTFmxirH705L7wmZq7RDNto7v0QQu51dKava5Bp8nryV9esVN5mZqEVy6C6YMa9hh9Tvf_3rzePB4Z4_bdmTNTuveB6UuXtJXivgWHvWzNeKsgPpyjFlYHTV82y35PUA-u16T-km67qY2JyMQ=s4800-w800-h600", "16317814669314446971": "https://lh3.googleusercontent.com/place-photos/AJRVUZONGy6R4UbCbZjrkNdutH_NdOqyx7SN_OECRMiOKMHiSSYrNAKERfFNrBGxeOdLuRIaSdLVdD8G43yy0EOb2Tafn7h5GA9PHuOasfNfAfFf8BnKgd-Pv4eM1_6r5E4Zj0J8O_Ub5H8GeGawqA=s4800-w800-h600", "6151503449934489355": "https://lh3.googleusercontent.com/place-photos/AJRVUZPk0kVfOHHDogg1VK3C2yGBzB6LmWc_eHGUuRaWFU82VqEmqrHBtWygs41jZ8fluBCtvFz0I7PaTp8LId4mBF9NA13-BwhIhhm49_FRqA039r8cYMSuDs-TgXn0EzBLb8Yv_pPvkwYJ8kB6pUc=s4800-w800-h600", "9725500608391169393": "https://lh3.googleusercontent.com/place-photos/AJRVUZOT-O4hPlRqvs9GMsvwfQetJJX64h3bqTVJl7CCPJXwgtijKFk7lj0gleFbmfxuuD-xRiwWIzNL2Ouoj77gLWFn9yIAMOS0WXH_t16QHYGGOTw1EtISRdSVUrldF1t5pVuOI5DQHd2DRJ5v=s4800-w800-h600", "10119706376244928673": "https://lh3.googleusercontent.com/place-photos/AJRVUZPUwbNwKjGyC1TcTfATE-hCe38X7WuHet2uVUeS8-ttwpJDHCEHpcB0ZFjOjZz9xk3f03c3Sm-NhJV8yS9nORIwj5KyvjUTqhF78VzfKt-1NVxRTqeYMQ64BzfBUMvKYx8cx7EGz-VHfeWxDA=s4800-w800-h600", "1363418970042303186": "https://lh3.googleusercontent.com/place-photos/AJRVUZOSO-zNjU9_shtaMFvu1S-P1FqchM7woHThUj041Z7vYy8ZYHWTL6xZqQX-ugK0On5EEyU0-W_VUqlH3qmYVpqvL9Wp2IwKOBfvqIpr15-tzpM8y6ORjHFPMuDpEzePLFDCEVF3v4S0_Hsjqg=s4800-w800-h600", "12404296730989694304": "https://lh3.googleusercontent.com/place-photos/AJRVUZPM5cUi_P5KVDGgswHjuNXHpNWNNFXictEdcubn6CO3F9rWG9EqoBDi7SPaxuHNBgwMPwqOi4u8jhOgfyPKbEazimDdQuCJ8N_tNgrbSRmdNiZH1jg37ACi_YPf16-emOZDYah2Vudkh81NMQ=s4800-w800-h600", "8278110657479218820": "https://lh3.googleusercontent.com/place-photos/AJRVUZO05b6ST_laAQjkHixQROg-ceAwDVTK5bL8ijuZw_eb3LIDYG57U7wRNTdlRG2fe51GOyLKuI9XicV5o0VYCJ4BYz9b3O5IFLXAZPyHjaf-DX_fTzU6PrJdpq1yVsw8OafMVbx-RdpdCKdz25g9rB20HA=s4800-w800-h600", "3606479273821556878": "https://lh3.googleusercontent.com/place-photos/AJRVUZM5ckHzrcSG30-RC0Qwj8vCrxjFVHskeQc-vJAV-M22rWwRPwJu3Lb644EKxJGnKIJnksFCb8LUKU3woyvqIz5BSCs0utAgYm2ZkU7Y-H_UnUCu_AH9jbrN8m5mIAW88eg8L3H0--x63karog=s4800-w800-h600", "1832731942380439908": "https://lh3.googleusercontent.com/place-photos/AJRVUZMYiA5c3Y0pCyFEodVPGWoU5RJ5WOIKYGoy-wAWwPIgnrT9a4dFpapDeSt62ogGuilltyS1Qz6iEVDwH_pOc0r1APzPYTPKnB56yIa6w6i8KszYO70fuMww11H8IcSIINGkpyAs1vKN5ykv0GQ=s4800-w800-h600", "2791100708733537379": "https://lh3.googleusercontent.com/place-photos/AJRVUZPpX3yDdDKwyhZ0tyWy1AtJ6wTfLyutjfrsdXketPFO7d0vRUXUlfHoaAFEhBFhYuJkZ7Zsxyjk6bl3bOfM5FZVytpu7TixXyNkdmi2ODtMCdfh_X4pHVYb8HX6se95xlNYC0dRTiiwxXlAyTZyKxwH=s4800-w800-h600", "18440846094672221574": "https://lh3.googleusercontent.com/place-photos/AJRVUZMxzU4gfW4gJdtCoJpZmLdYZAVf8y_pBjvfyQwbZX6UHg_bS9SFwtwN0mKDgVmBjlEN0qRNBRytK_UTY3ncdpMfYazMB3uq4l6ZCJrJR8Ozz2I6QsXWti0wsP2ROZfx_i1OfoxTr9qHVH9gya8=s4800-w800-h600", "398640908928881463": "https://lh3.googleusercontent.com/place-photos/AJRVUZPJI8i1JHXXSzppAJ9_cTqKjW4bV83Blxv48dbNaZzQTapROJz6VpqTdRnF8yhFTGb3LOemTJdpy5Lp7lTM19EWmzvTAjmbsDXqYQ12hwZNy0wJsEsywu5U2tqiHSwWUEJq13zRVzsqckqN4w=s4800-w800-h600", "14458391451389508515": "https://lh3.googleusercontent.com/place-photos/AJRVUZMgjkcV8szM--sdl8KP0qzcQXU0CQKAp6ZR5FzNGm9E_NukXRkei3paQ2_W9IAT1nXA4GyfPW8YXezC01d38dSfGCSIV1jvrrtOVd7RvIosttoJdTjUr73SJXmtHdlzbFyk05FTlF0axufLkA=s4800-w800-h600", "15999042382827244637": "https://lh3.googleusercontent.com/place-photos/AJRVUZNlNgkBk0j-aJDKUsak1AcChdwWBmktdzpTXhmt4n55hnBMWKsahpQ6aG9dlTsYjLj6M6HzztYbLDdDv7YOIahT2HYMA5eXVpzXDKIR0WbvBs6zfKUfJtjD0Nu3kFIgGIUGAt7QV6j3gXztMWQ=s4800-w800-h600"};
+const SIGHTS=[[{"n": "The Pl\u00f6nlein", "u": "https://lh3.googleusercontent.com/place-photos/AJRVUZP-JXAAi52dsdG_GRj78swoG6TdO89mYzNWp52iBkOr6qW-StiziLoZ6aweHRElTDuozQKQjeAry_wiDP82y0Srl0vBaJr2qHR_FWYBHVH6c_JPI4FUDjDKoTQAt9rhF84rIIA1mSK4T7FUrjk=s4800-w800-h600", "m": "https://www.google.com/maps/search/?api=1&query_place_id=ChIJB5blS6-PmEcRW6WVY9o2_jo&query=The%20Pl\u00f6nlein"}, {"n": "Town Hall Tower", "u": "https://lh3.googleusercontent.com/place-photos/AJRVUZOCD6uRfZpiyngAVil0Wvblp7mtj57tD-E-txxNz2Nuozx0P8H1BwRgZGzwYwaBMvr0woSBRFlk9TueVI4GePtufiTlCzMjwfViHwHNwvN9L9b8gaUjIQOWG2KMaWiKCy1LhkQ849Hgenj19zc=s4800-w800-h600", "m": "https://www.google.com/maps/search/?api=1&query_place_id=ChIJ6f-_RaaPmEcRs_D0igOVYRE&query=Town%20Hall%20Tower"}], [{"n": "Mary's Bridge", "u": "https://lh3.googleusercontent.com/place-photos/AJRVUZPWju80G7HDbpySwo2S-9WJBidBrJLMj1VWdJqoorAsminfWy8VJM7kSphtnfZAVjD0QkHSO2wEIVFTDV8MKNYh2hfReuQ3Si3LRitmbWWIQL4nSEZqH3Oh_So4U98EQhJoOCWmDm2iWmDAwQ=s4800-w800-h600", "m": "https://www.google.com/maps/search/?api=1&query_place_id=ChIJA2Vuzp9YnEcRVy0xQWnxK10&query=Mary%27s%20Bridge"}, {"n": "Hohenschwangau Castle", "u": "https://lh3.googleusercontent.com/place-photos/AJRVUZPghGkfULsxp3sErwQXjJCrQnKwxV5Sd1h32BRqmlpW2pR_8flWyVyWGudZqKq4DyTUPA5QctgxAzOTSyJAHk1NxEOFhigqEo2nLRdznEnlVoPEmNpBoTcfJ2aqfolCJjlDwqs5wN4iFCUD0c0=s4800-w800-h600", "m": "https://www.google.com/maps/search/?api=1&query_place_id=ChIJh24YuUn2nEcRGNZJt6DvLDE&query=Hohenschwangau%20Castle"}], [{"n": "Viktualienmarkt", "u": "https://lh3.googleusercontent.com/place-photos/AJRVUZMl7FwlFWn2QtyG-VhAH-MKzVPPBUpzLu8gmirBjKGdjbEJP-nG2oWlf1uUAe50lN-S8E_0BouTUaGDMxSCLlFmHXsinSj1ztzODuMWf2gSKTT0aZH8dTDnWnQbJUwBK9_L5dTgZDpU0ypCDg=s4800-w800-h600", "m": "https://www.google.com/maps/search/?api=1&query_place_id=ChIJ39dKkYp1nkcRg73GGkKlCQE&query=Viktualienmarkt"}, {"n": "English Garden", "u": "https://lh3.googleusercontent.com/place-photos/AJRVUZPqhjQEFCzUfkORwHgfMhPGRXD5PztFy0SqG2a-XT3vxB8tuFEPQ4SBNXkjh-vgnh7-gePwZ22uyr3bhVcTPgnehJHUYrzQdJNBb_G4dEoeh7RzIRA4uQHNOHthvaDQJnOvCb-thI-1Rm0XLuQ=s4800-w800-h600", "m": "https://www.google.com/maps/search/?api=1&query_place_id=ChIJx8O3wZd1nkcRXC96moyEyOM&query=English%20Garden"}], [{"n": "Mirabell Gardens", "u": "https://lh3.googleusercontent.com/place-photos/AJRVUZP4j7M-ui-qTLmycb83vBhKhMueCnCLdSsSjIP69N3W_6IqLd8mhY_HzIPVhCWWaubAw9qhvuD6A5Gaz6BP-NieHbspPcVTt3ig2N0W0b0V8pz5DMLoywgI2XvYGIlqgG1G56eUHdmhm9Xp=s4800-w800-h600", "m": "https://www.google.com/maps/search/?api=1&query_place_id=ChIJxWcjzGSQdkcRN1WEyql2-Uk&query=Mirabell%20Gardens"}, {"n": "Getreidegasse", "u": "https://lh3.googleusercontent.com/place-photos/AJRVUZMb6iL1zST4jxZmNz9DVRMX9I5GK5omXEM0gSYTU0arWXV6yLXDFeWIRUuAPwcO8htuFuab_p155AEAUK3ArEa0NkrwNMxjfzVRk5cmxRkGaYbCUQsiLoSZdV8QKYuZPpSxveYJ8QS1LWTchw=s4800-w800-h600", "m": "https://www.google.com/maps/search/?api=1&query_place_id=ChIJZ8whB2SQdkcRwk0_h9TXh5Q&query=Getreidegasse"}], [{"n": "Salt Mine", "u": "https://lh3.googleusercontent.com/place-photos/AJRVUZN9UlzELplm7xzJ9Y2fP_8X43HzV-8aFtgKE6AeGHOyqTIYfv06kbRph_ehMCSWJQsQ6n-Tc98HAld2ncpxjNmxhLsR3PHKZ0yjpRxpMPbqPSN7YndJrgTFcbwt2S8h2Pgo4e2mHq_9oziEEA=s4800-w800-h600", "m": "https://www.google.com/maps/search/?api=1&query_place_id=ChIJP9hpD5I3cUcRac5Ow7lolII&query=Salt%20Mine"}, {"n": "Five Fingers", "u": "https://lh3.googleusercontent.com/place-photos/AJRVUZN-PNle8rg51pUuHfyZ1y7BG5mSCwtYWKIaZScxXxmonYMR90M_frJZI7nNSN6zUqa7I6wm_TLBKW6F0o7p8fzDBn_O3iCXK1MXX6SlEKLnZE3OXtG54mI8btg4VODUeSC3zJggBsrYvuA_9g=s4800-w800-h600", "m": "https://www.google.com/maps/search/?api=1&query_place_id=ChIJtYPhCxM3cUcRQ1HCo6V-ad4&query=Five%20Fingers"}], [{"n": "Millst\u00e4tter See", "u": "https://lh3.googleusercontent.com/place-photos/AJRVUZNKFQjyZ-heMOJPnI3w78R4GpaJjyzkJ6ZdTrMokHpKcvOTPvszcb9Rd5pW5b99_k2BlbnbUvv2AbQVMkUoQgG_nk6cP0Dgaz1dqir-WsXfWfP6pDiZEz5I_syRwDPA_igkAai49Jsz9R0A4jzoXtvu=s4800-w800-h600", "m": "https://www.google.com/maps/search/?api=1&query_place_id=ChIJ_wwzyamicEcRKyuZbk10Swk&query=Millst\u00e4tter%20See"}, {"n": "Schloss Porcia", "u": "https://lh3.googleusercontent.com/place-photos/AJRVUZNc8pVIBWt1bLXxdZCETgpowVV87nBvdq4IfF-J0U8iIyU-UwKl2l1-dY_hvqlVoCQUPw4Iv9ErPnFUjKnkM7DAv1IbBRp7zT9WJwoEVvTyHD2LG9XM12EID2fYuKVUAcqLLoIVY81aLNgIbjA=s4800-w800-h600", "m": "https://www.google.com/maps/search/?api=1&query_place_id=ChIJyw6TFU-jcEcRno-lO-Jxan4&query=Schloss%20Porcia"}], [{"n": "Lake Weissensee", "u": "https://lh3.googleusercontent.com/place-photos/AJRVUZO05b6ST_laAQjkHixQROg-ceAwDVTK5bL8ijuZw_eb3LIDYG57U7wRNTdlRG2fe51GOyLKuI9XicV5o0VYCJ4BYz9b3O5IFLXAZPyHjaf-DX_fTzU6PrJdpq1yVsw8OafMVbx-RdpdCKdz25g9rB20HA=s4800-w800-h600", "m": "https://maps.google.com/?cid=8278110657479218820"}], [{"n": "Schloss Bruck", "u": "https://lh3.googleusercontent.com/place-photos/AJRVUZORjgSgCHjs5zptRzV3U9E5ZypBYSL9iZAAKxpbEkvqon0kMPWWBbNcGjDi7x6ewMJ7cp7RzCtzlETylmCpnKLqxQSn3So7vTZwW4Qa9eEwG1LQhHphIzNsjDZCLV1PkmuLldb8mdfuY4zC4uU=s4800-w800-h600", "m": "https://www.google.com/maps/search/?api=1&query_place_id=ChIJQSF6vkJnd0cRuyxkBpgLYRs&query=Schloss%20Bruck"}, {"n": "Tristacher See", "u": "https://lh3.googleusercontent.com/place-photos/AJRVUZOaN4RPHSi2Fxk-OVnzkUGLVI6hAexC2j1HbMThyh741HtssQ-kRZb2csLmZDdxI_KekcsqLIW-CwWsiDzhpiqYkN29mAsMXXTwn1ntS3rck3f9IbqjBMAdj1lnnrZzLXoDhY0WxSRhyO9vteU=s4800-w800-h600", "m": "https://www.google.com/maps/search/?api=1&query_place_id=ChIJlXZDLH9ed0cRRyTkEEhpki0&query=Tristacher%20See"}], [{"n": "St. Stephen's", "u": "https://lh3.googleusercontent.com/place-photos/AJRVUZMIqaBqrvfdJSxybsVjFZftWJBrDqdajD5kQEraTeGsyMYgBXu_Zm0pYNuZB1leaGfJvgc8-AVWVhmR7jClliV_u2WH_cAq9dT5mLGrLBhGQzQ4qM4ihM_UgjzWPyhj7oua2OHqzla8MT1CSCzdZ36Ltw=s4800-w800-h600", "m": "https://www.google.com/maps/search/?api=1&query_place_id=ChIJz-w_Ip8HbUcRWTHc-vNXlxc&query=St.%20Stephen%27s"}, {"n": "Giant Ferris Wheel", "u": "https://lh3.googleusercontent.com/place-photos/AJRVUZM_74ygrT5CGjH5xXDRToWqjOED7x32FhpHuo_oSca4s-XwCRuJ287fQ4syKp5Oqpw3VYzWHTl7mVxTtQFKovjK7_OmF_PfEE2s3gIB_PfoJBtn-bgoqvW4f9QWbODlpZCpT9VSrQJt4at34g=s4800-w800-h600", "m": "https://www.google.com/maps/search/?api=1&query_place_id=ChIJJYWNjA8HbUcRBlfleWeh1qw&query=Giant%20Ferris%20Wheel"}, {"n": "Belvedere", "u": "https://lh3.googleusercontent.com/place-photos/AJRVUZOmJlUYXyuLgDG3iSfgF_nwiS8vnE_KJAwJW4r-gHwNPE8srZ7uaG-9xcge51ixUb5JCICWBHV9SHNrJbVpnZXiK-mSHxaWBRdVLMmQ76sIUbnKV1rwpJP4X-08t2RWL_Z23UJnnAGay7NEwSxrL7zX=s4800-w800-h600", "m": "https://www.google.com/maps/search/?api=1&query_place_id=ChIJpZ4LAn0HbUcRB3aToFL8ZUo&query=Belvedere"}], [{"n": "Castle Tower", "u": "https://lh3.googleusercontent.com/place-photos/AJRVUZM2KPqEkAbnqV47Dt73_OUyn6PBZ1o2h2MfQHuu-806R-HRMssAPz-bUmzwwueG1Csb8X5-ZPpJgVy6vh0-5wODn3Abc8mwVly1FGK7jxsJt3ZkHrJ_k8ZDbR4oKSn2Rfy9ia30ElPh0dNj=s4800-w800-h600", "m": "https://www.google.com/maps/search/?api=1&query_place_id=ChIJJYNrAnZdc0cRAnD3hKqEDFY&query=Castle%20Tower"}, {"n": "Cloak Bridge", "u": "https://lh3.googleusercontent.com/place-photos/AJRVUZP6TOhX2RFXethlpCLlV_wCgh-mpXPa_W2OTAkHcicShVdqLp0jNNNhL4c5TqlauVmeR-SOvTWMod7zKh62ZicQgJZvCtiiXtVNfYsz_fct2gKvynKSPvuqbCiVqVz7AeXQZHJZC0FYT5iPsQ=s4800-w800-h600", "m": "https://www.google.com/maps/search/?api=1&query_place_id=ChIJHcPX051dc0cRTS_tFKbU9lw&query=Cloak%20Bridge"}], [{"n": "Charles Bridge", "u": "https://lh3.googleusercontent.com/place-photos/AJRVUZM-9C8uV0Ya2clipw8yNXDgQX98nUnkCt9g4ACZdPb9frQmdljRq3VvueSvSUBg58dHCvF_fZkUH1zSSxmwLYJihpdqMfXLAO4-1EuE3SAsjqhJexsS7LPH2NB7ZCOxBRxuNqBG9d12ifu8vg=s4800-w800-h600", "m": "https://www.google.com/maps/search/?api=1&query_place_id=ChIJn7WO5eWUC0cRJrHT0TiXIHU&query=Charles%20Bridge"}, {"n": "Astronomical Clock", "u": "https://lh3.googleusercontent.com/place-photos/AJRVUZM8xTOpFnVCogZtGxE4nRDy83gSiV9FnsGsrkaD7-0RdtGgbfIc8NP4_Hn_Mj8hlYi1yIHUvZFiH-ItqujsxH3K2WvVNRpP2L6Bq40Q9zeA_oHCLCqfa0Ghbai2uaZpDg7sSEfjKg8lg8gan9NiVq-1CA=s4800-w800-h600", "m": "https://www.google.com/maps/search/?api=1&query_place_id=ChIJSS_AOemUC0cRlgaiWrJEe_E&query=Astronomical%20Clock"}, {"n": "St. Vitus", "u": "https://lh3.googleusercontent.com/place-photos/AJRVUZOiIJBYUb8KQCg2UaBt_WBcF0iND3fWgEnGzylP2Lr1O7t3C5ZLyN-JMIhPd4wHa5OitTPbDOyxBrqAG2WZPDocyHmuoU-cT-LIBMwlgo_RTGwZn1BYi4kJ_-JisSBmd52Btfj2L-sTNVcUg21KQFDeQA=s4800-w800-h600", "m": "https://www.google.com/maps/search/?api=1&query_place_id=ChIJW08COB6VC0cRoonZ8lA4rWk&query=St.%20Vitus"}], [{"n": "Karl\u0161tejn Castle", "u": "https://lh3.googleusercontent.com/place-photos/AJRVUZPk0kVfOHHDogg1VK3C2yGBzB6LmWc_eHGUuRaWFU82VqEmqrHBtWygs41jZ8fluBCtvFz0I7PaTp8LId4mBF9NA13-BwhIhhm49_FRqA039r8cYMSuDs-TgXn0EzBLb8Yv_pPvkwYJ8kB6pUc=s4800-w800-h600", "m": "https://maps.google.com/?cid=6151503449934489355"}, {"n": "St. Barbara's", "u": "https://lh3.googleusercontent.com/place-photos/AJRVUZNVcKKtASiOCWtdc4z8aFFn7JDfDLXbXRnV6K533asngLg4t_JMDwmj3X0B6EPoUGpZ6YkgowOU5_ADEITTKiHy4gn7YnYJs4Y0XGTNJWJmpITztDwxaZ-x3MIlVf3z4wZQBYyw5bUVyfkE1rg=s4800-w800-h600", "m": "https://www.google.com/maps/search/?api=1&query_place_id=ChIJ6QpxzaZBDEcR26HsPg_tnKE&query=St.%20Barbara%27s"}], [{"n": "Zwinger Palace", "u": "https://lh3.googleusercontent.com/place-photos/AJRVUZMDGeOg4UEPjUMB_t8TAeWeKGC78jwuSoFt5f31LLEpZT3_i3TMyNNyROTFtW8Bp-KwnHbHuDzdafN1hQWZXLLEprIZFsu-J-niSz0uwoDRWgbxSpu9YjtC-bR90GEhF6OkH28akBDcTBNG7g=s4800-w800-h600", "m": "https://www.google.com/maps/search/?api=1&query_place_id=ChIJ4___HmbPCUcRN5Ub3P2ZfmQ&query=Zwinger%20Palace"}, {"n": "Semperoper", "u": "https://lh3.googleusercontent.com/place-photos/AJRVUZMDW1zbX47LIMDBmwxw9UxvL9VJN7YM8YpRUOn-gZNZFAN5jg7ADlf2b3jYclK-n0pvydTBJlZyui50m4aSf72q_WsrMEP1__QhOT7rw2CKcUEcFNHDkhibqQEGC7I0TX5sOJpkSFO8pCWcnQ=s4800-w800-h600", "m": "https://www.google.com/maps/search/?api=1&query_place_id=ChIJcU_UxmjPCUcRK5A_tFFtCxA&query=Semperoper"}], [{"n": "Reichstag Dome", "u": "https://lh3.googleusercontent.com/place-photos/AJRVUZOUtQYXzod8m7vAmkxUfJ_HN49rXP3l_zsycNP9tCcvjB3ZVZIi2yW9woUjnoEHROlXopqWwYptvKVrlvxj3Vfbq3760U9MOOK_q0BsLwpgxjrcGX5Xi_R4XXYOmRJE8AEXe3U91YZI2tMe3g=s4800-w800-h600", "m": "https://www.google.com/maps/search/?api=1&query_place_id=ChIJbVDuQcdRqEcR5X3xq9NSG2Q&query=Reichstag%20Dome"}, {"n": "East Side Gallery", "u": "https://lh3.googleusercontent.com/place-photos/AJRVUZO--4EO21s8N_6m0wFQewq-nCrxvUR2rIpjERbUt1aVpeSepsKfCam-g7tVFPdccZ13BYWk_8K4aoLRplWpWXwtLlPwZ6IO0R3Qp_4PVh8vw6POMDzCggpI4avd7WLD3OiAeR1xTNXifwZF4OHW1HB1=s4800-w800-h600", "m": "https://www.google.com/maps/search/?api=1&query_place_id=ChIJS6_t9aZHqEcRGCiRSnvpm94&query=East%20Side%20Gallery"}, {"n": "Museum Island", "u": "https://lh3.googleusercontent.com/place-photos/AJRVUZNcHKUz0p20yzEYUZuAaEs1J6F3eO-lE4kp85iQuFF3szOs7H88h6dd14J3tlMmgPC6aMa9Qrc-u2PMRk0GeCAx_328WvFrkUhjbTDmB2Y6EomXxqda4NSFAXswZWFRYtf3dSghpRLZ7zif=s4800-w800-h600", "m": "https://www.google.com/maps/search/?api=1&query_place_id=ChIJx8qLPN9RqEcRB2gSnmw5bJM&query=Museum%20Island"}]];
+/* ---------- itinerary data ---------- */
+const stops=[
+ {day:1,country:"germany",art:"rothenburg",title:"Rothenburg ob der Tauber",place:"Bavaria, Germany",maps:"https://maps.google.com/?cid=620230066769982835",
+  text:"Walk the wooden ramparts that wrap the whole town and find the Plönlein — the crooked little corner that looks straight out of a storybook. There's a Christmas shop open all year round. Climb the Town Hall tower for the rooftop view over the red roofs."},
+ {day:2,country:"germany",art:"neuschwanstein",title:"Neuschwanstein Castle",place:"Schwangau, Germany",maps:"https://maps.google.com/?cid=14458391451389508515",
+  text:"The castle that inspired Disney's Sleeping Beauty, perched high in the Alps. Hike up to Mary's Bridge for the famous postcard view — or take the horse carriage if your legs need a break. Tickets sell out, so we'll book ours ahead."},
+ {day:3,country:"germany",art:"munich",title:"Munich & Dachau",place:"Bavaria, Germany",maps:"https://maps.google.com/?cid=16317814669314446971",
+  text:"Bavaria's capital: catch the dancing figures of the Glockenspiel on the main square, graze the food stalls at the Viktualienmarkt, and pull up a bench at a giant beer hall. In the morning we'll visit the Dachau memorial — heavy and important, a piece of history worth standing in quietly."},
+ {day:4,country:"austria",art:"salzburg",title:"Salzburg",place:"Salzburg, Austria",maps:"https://maps.google.com/?cid=1363418970042303186",
+  text:"Mozart's hometown and the Sound of Music city. Ride the funicular up to the hilltop fortress, wander Getreidegasse past the house where Mozart was born, and twirl through the Mirabell Gardens from the film. Riverside gelato is non-negotiable."},
+ {day:5,country:"austria",art:"hallstatt",title:"Hallstatt",place:"Salzkammergut, Austria",maps:"https://maps.google.com/?cid=15999042382827244637",
+  text:"The most photographed village in Austria — pastel houses stacked above a mirror-still lake, ringed by mountains. Go up to the Skywalk viewpoint early in the morning for the classic picture with no crowds, then take the little ferry across the water. We'll stop here on the way south."},
+ {day:6,country:"austria",art:"cabin",title:"Waldpension Putz",place:"Berg im Drautal, Austria",maps:"https://maps.google.com/?cid=10119706376244928673",
+  text:"Our home for three nights — a cozy family inn tucked in a forest in the Carinthian Alps, with a sauna and a chef everyone raves about. Time to slow down, breathe the mountain air, and lace up the hiking boots."},
+ {day:7,country:"austria",art:"cablelake",hike:true,title:"Goldeck & Lake Weissensee",place:"Carinthia, Austria",maps:"https://maps.google.com/?cid=9725500608391169393",
+  text:"Cable car up to a panorama ridge where the trail looks out all the way toward the Dolomites. In the afternoon, swim in Lake Weissensee — some of the clearest, most turquoise water in the whole Alps. Bring your suit!"},
+ {day:8,country:"austria",art:"dolomites",hike:true,title:"The Lienz Dolomites",place:"East Tyrol, Austria",maps:"https://maps.google.com/?cid=12404296730989694304",
+  text:"The big one. A mountain hut clings to a cliff edge with jaw-dropping views, and well-marked trails fan out into jagged limestone peaks — pick a distance to match how we feel. Lunch on the terrace might just be the best meal of the trip."},
+ {day:9,country:"austria",art:"vienna",title:"Vienna",place:"Vienna, Austria",maps:"https://maps.google.com/?cid=1832731942380439908",
+  text:"Austria's grand imperial capital. Tour the Habsburgs' summer palace and its gardens, climb to St. Stephen's Cathedral, ride the giant Ferris wheel at the Prater, and split a slice of Sachertorte in a marble café. We'll break the drive up in Graz."},
+ {day:10,country:"czechia",art:"krumlov",title:"Český Krumlov",place:"South Bohemia, Czechia",maps:"https://maps.google.com/?cid=18440846094672221574",
+  text:"A tiny fairytale town wrapped in a loop of the river and crowned by a colorful castle — with real bears living in the moat. It's small enough to completely fall for in a single afternoon."},
+ {day:11,country:"czechia",art:"prague",title:"Prague",place:"Prague, Czechia",maps:"https://maps.google.com/?cid=398640908928881463",
+  text:"The City of a Hundred Spires. Watch the medieval Astronomical Clock chime on the hour, cross the statue-lined Charles Bridge at sunrise before the crowds arrive, and climb up to Prague Castle and St. Vitus Cathedral."},
+ {day:12,country:"czechia",art:"karlstejn",title:"Bone Church & Karlštejn",place:"Day trips from Prague",maps:"https://maps.google.com/?cid=3606479273821556878",
+  text:"Two wild day trips. First the Sedlec \u201cBone Church,\u201d a chapel decorated with the bones of 40,000 people, including a chandelier (yes, really). Then Karlštejn, a towering Gothic castle built by an emperor to guard the crown jewels."},
+ {day:13,country:"germany",art:"dresden",title:"Dresden",place:"Saxony, Germany",maps:"https://maps.google.com/?cid=7150976228831701411",
+  text:"Back into Germany to a baroque jewel on the Elbe River, beautifully rebuilt after the war. Climb the dome of the Frauenkirche and stroll the riverside terrace they nicknamed the \u201cBalcony of Europe.\u201d"},
+ {day:14,country:"germany",art:"berlin",title:"Berlin",place:"Berlin, Germany",maps:"https://maps.google.com/?cid=2791100708733537379",
+  text:"The grand finale. Stand under the Brandenburg Gate, go up inside the glass Reichstag dome, find a painted stretch of the Berlin Wall at the East Side Gallery, and lose a happy afternoon on Museum Island before we fly home."}
+];
+const checks=[
+ {t:"Book Neuschwanstein tickets",s:"Timed entry — sells out weeks ahead"},
+ {t:"Reserve the Reichstag dome, Berlin",s:"Free, but you must register online first"},
+ {t:"Buy Bone Church tickets",s:"Sedlec Ossuary — book a time slot"},
+ {t:"Catch the Hallstatt morning view",s:"Up to the Skywalk early, before the crowds"},
+ {t:"Pack hiking shoes + a swimsuit",s:"For the days around Waldpension Putz"},
+ {t:"Bring your passport",s:"Three countries — Czechia uses koruna, not euros"}
+];
+
+const tl=document.getElementById('timeline');
+const cmap={germany:'de',austria:'at',czechia:'cz'};
+const cname={germany:'Germany',austria:'Austria',czechia:'Czechia'};
+stops.forEach((s,i)=>{
+  const ab=cmap[s.country];
+  const cid=(s.maps.match(/cid=(\d+)/)||[])[1];
+  const pic=PHOTO[cid]||'';
+  const el=document.createElement('article');
+  el.className='stop ascroll';el.dataset.country=s.country;
+  el.innerHTML=`
+    <div class="node"><span class="dot"></span></div>
+    <div class="card">
+      <button class="ctrigger" aria-expanded="false">
+        <span class="banner">
+          ${scene(i,s)}
+          ${pic?`<img class="photo" src="${pic}" alt="${s.title}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}
+          <span class="badges"><span class="ctag ${ab}">${cname[s.country]}</span>${s.hike?'<span class="hiketag">🥾 Hiking day</span>':''}</span>
+          <span class="daybadge">Day ${s.day}</span>
+        </span>
+        <span class="head">
+          <span class="htext"><h3>${s.title}</h3><span class="place">${s.place}</span></span>
+          <span class="chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </span>
+      </button>
+      <div class="reveal"><div class="reveal-inner"><div class="body">
+        <p>${s.text}</p>
+        ${(SIGHTS[i]&&SIGHTS[i].length)?`<div class="gallery"><span class="glabel">More to see</span><div class="gstrip">${SIGHTS[i].map(g=>`<a class="gcard" href="${g.m}" target="_blank" rel="noopener"><img src="${g.u}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.gcard').remove()"><span class="gname">${g.n}</span></a>`).join('')}</div></div>`:''}
+        <a class="maps" href="${s.maps}" target="_blank" rel="noopener">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Open in Maps</a>
+      </div></div></div>
+    </div>`;
+  tl.appendChild(el);
+});
+
+tl.querySelectorAll('.ctrigger').forEach(btn=>btn.addEventListener('click',()=>{
+  const card=btn.closest('.card');const open=card.classList.toggle('open');
+  btn.setAttribute('aria-expanded',open);
+}));
+const pills=document.querySelectorAll('.pill');
+pills.forEach(p=>p.addEventListener('click',()=>{
+  pills.forEach(x=>x.setAttribute('aria-pressed','false'));p.setAttribute('aria-pressed','true');
+  const f=p.dataset.filter;
+  document.querySelectorAll('.stop').forEach(st=>st.classList.toggle('hide',f!=='all'&&st.dataset.country!==f));
+}));
+const cl=document.getElementById('checklist'),prog=document.getElementById('progress');
+const updateProg=()=>prog.textContent=`${cl.querySelectorAll('.check.done').length} of ${checks.length} sorted`;
+checks.forEach(c=>{
+  const b=document.createElement('button');b.className='check';
+  b.innerHTML=`<span class="box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="ctxt">${c.t}<small>${c.s}</small></span>`;
+  b.addEventListener('click',()=>{b.classList.toggle('done');updateProg();});
+  cl.appendChild(b);
+});
+updateProg();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.ascroll').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
