@@ -142,6 +142,34 @@
   .ctxt{flex:1}.ctxt small{display:block;color:var(--ink-soft);font-size:.82rem;text-decoration:none}
   .progress{text-align:center;font-family:'Space Mono',monospace;font-size:.74rem;letter-spacing:.08em;
     color:var(--ink-soft);margin-top:16px}
+  .share{margin:60px auto 0;max-width:560px;background:#fffdf7;border:1px solid var(--line);
+    border-radius:16px;padding:26px 28px;box-shadow:var(--shadow);position:relative;
+    display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+  .share::before{content:"";position:absolute;left:0;top:22px;bottom:22px;width:3px;border-radius:3px;background:var(--cz)}
+  .share .qr{flex:0 0 auto;width:140px;height:140px;padding:8px;background:#fffdf7;
+    border:1px solid var(--line);border-radius:10px;display:block}
+  .share .qr svg{width:100%;height:100%;display:block}
+  .share .text{flex:1 1 200px;min-width:0}
+  .share .label{font-family:'Space Mono',monospace;font-size:.7rem;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--cz);margin-bottom:8px}
+  .share h3{font-family:'Fraunces',serif;font-weight:500;font-size:1.4rem;line-height:1.15;color:var(--ink);margin-bottom:8px}
+  .share p{font-size:.92rem;color:var(--ink-soft);line-height:1.5}
+  .share .urlrow{margin-top:14px;display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+  .share .url{flex:1 1 220px;min-width:0;font-family:'Space Mono',monospace;font-size:.78rem;
+    color:var(--ink);background:var(--paper-2);border:1px solid var(--line);border-radius:8px;
+    padding:9px 12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:text;
+    text-decoration:none;display:block}
+  .share .url:hover{background:var(--paper-3)}
+  .share .copybtn{flex:0 0 auto;font-family:'Space Mono',monospace;font-size:.72rem;
+    letter-spacing:.06em;text-transform:uppercase;background:var(--cz);color:#fffdf7;
+    border:none;border-radius:8px;padding:9px 14px;cursor:pointer;transition:background .15s ease}
+  .share .copybtn:hover{background:#345f7d}
+  .share .copybtn.copied{background:var(--at)}
+  @media(max-width:540px){
+    .share{flex-direction:column;align-items:center;text-align:center}
+    .share::before{display:none}
+    .share .text{text-align:left}
+  }
   footer{text-align:center;padding:54px 0 70px;color:var(--ink-soft)}
   footer .heart{font-family:'Fraunces',serif;font-style:italic;font-size:1.3rem;color:var(--ink)}
   footer .meta{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
@@ -187,6 +215,19 @@
   <p class="section-d ascroll">A few things sell out or need a reservation. Tap to check them off as we plan.</p>
   <div class="checklist" id="checklist"></div>
   <div class="progress" id="progress"></div>
+
+  <section class="share ascroll" aria-label="Share this guide">
+    <span class="qr" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 31 31" shape-rendering="crispEdges"><path fill="#fffdf7" d="M0 0h31v31H0z"/><path stroke="#21271f" d="M1 1.5h7m3 0h1m1 0h1m1 0h1m1 0h5m1 0h7M1 2.5h1m5 0h1m2 0h2m3 0h3m1 0h1m3 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m1 0h1m2 0h1m3 0h2m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h7m2 0h1m2 0h1m1 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m4 0h2m1 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m1 0h6m1 0h2m3 0h1m1 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h1m1 0h1m1 0h1m2 0h2M1 9.5h1m1 0h5m6 0h3m1 0h1m1 0h1m2 0h5M5 10.5h2m2 0h1m1 0h2m1 0h1m2 0h1m1 0h7m3 0h1M2 11.5h2m3 0h1m1 0h1m1 0h3m2 0h1m1 0h2m1 0h1m3 0h1M1 12.5h1m1 0h1m1 0h1m3 0h1m2 0h2m1 0h2m2 0h3m2 0h3m1 0h1M3 13.5h1m1 0h1m1 0h1m1 0h2m3 0h6m6 0h2M1 14.5h2m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m1 0h9m3 0h1M1 15.5h1m4 0h2m2 0h1m2 0h1m2 0h3m4 0h2m1 0h2M1 16.5h3m8 0h2m3 0h1m1 0h6m3 0h1M1 17.5h1m5 0h2m1 0h2m2 0h1m3 0h1m1 0h1m5 0h2M1 18.5h6m1 0h1m2 0h1m2 0h1m2 0h4m2 0h3m1 0h1m1 0h1M1 19.5h1m2 0h1m2 0h3m1 0h1m2 0h3m2 0h1m2 0h1m4 0h1M1 20.5h1m2 0h2m3 0h1m1 0h1m1 0h1m1 0h1m4 0h1m2 0h1m1 0h1m2 0h1M1 21.5h1m1 0h2m2 0h1m1 0h4m3 0h3m2 0h5m1 0h3M9 22.5h1m4 0h1m2 0h3m1 0h1m3 0h5M1 23.5h7m2 0h2m1 0h6m1 0h2m1 0h1m1 0h3M1 24.5h1m5 0h1m1 0h1m1 0h1m1 0h2m1 0h2m2 0h2m3 0h1M1 25.5h1m1 0h3m1 0h1m1 0h4m2 0h5m1 0h5m1 0h3M1 26.5h1m1 0h3m1 0h1m1 0h3m1 0h2m2 0h4m5 0h4M1 27.5h1m1 0h3m1 0h1m1 0h5m1 0h4m4 0h6M1 28.5h1m5 0h1m2 0h2m1 0h1m1 0h3m3 0h1m2 0h3m1 0h1M1 29.5h7m1 0h2m2 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1"/></svg></span>
+    <div class="text">
+      <div class="label">Take it with you</div>
+      <h3>Save this guide to your phone</h3>
+      <p>Point your camera at the code — or tap the link to open it directly. Bookmark it for offline reference.</p>
+      <div class="urlrow">
+        <a class="url" href="https://mbodenstab.github.io/europe-trip/" id="trip-url">https://mbodenstab.github.io/europe-trip/</a>
+        <button class="copybtn" id="trip-copy" type="button">Copy link</button>
+      </div>
+    </div>
+  </section>
 
   <footer>
     <div class="heart ascroll">See you on the road.</div>
@@ -415,6 +456,20 @@ checks.forEach(c=>{
 updateProg();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
 document.querySelectorAll('.ascroll').forEach(el=>io.observe(el));
+
+const copyBtn=document.getElementById('trip-copy');
+if(copyBtn){
+  copyBtn.addEventListener('click',async()=>{
+    const url=document.getElementById('trip-url').href;
+    try{await navigator.clipboard.writeText(url);}
+    catch{
+      const ta=document.createElement('textarea');ta.value=url;document.body.appendChild(ta);
+      ta.select();try{document.execCommand('copy');}catch{} ta.remove();
+    }
+    const orig=copyBtn.textContent;copyBtn.textContent='Copied ✓';copyBtn.classList.add('copied');
+    setTimeout(()=>{copyBtn.textContent=orig;copyBtn.classList.remove('copied');},1800);
+  });
+}
 </script>
 </body>
 </html>
